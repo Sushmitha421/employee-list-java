@@ -1,0 +1,46 @@
+package com.employee;
+
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+public class EmployeeTest {
+
+    @Test
+    public void testAddEmployee() throws Exception {
+
+        // ✅ Headless mode (VERY IMPORTANT)
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--disable-gpu");
+
+        WebDriver driver = new ChromeDriver(options);
+
+        // Open application
+        driver.get("http://20.222.61.154:8080");
+
+        // Enter employee name
+        WebElement input = driver.findElement(By.name("name"));
+        input.sendKeys("SeleniumUser");
+
+        // Click Add Employee
+        WebElement button = driver.findElement(By.tagName("button"));
+        button.click();
+
+        Thread.sleep(2000);
+
+        // Verify
+        if (!driver.getPageSource().contains("SeleniumUser")) {
+            throw new RuntimeException("Test Failed ❌");
+        }
+
+        System.out.println("Test Passed ✅");
+
+        driver.quit();
+    }
+}
